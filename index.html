@@ -81,13 +81,13 @@ summary{cursor:pointer;font-weight:500}
     <label for="text" id="textLabel">النص الأصلي</label>
     <textarea id="text" placeholder="اكتب كلمة أو جملة"></textarea>
 
-    <label for="key">قيم المفتاح الستة <span class="hint">(أرقام من 1 إلى 28 بينها مسافة)</span></label>
-    <input type="text" id="key" placeholder="مثال: 10 20 18 7 24 13" inputmode="numeric" autocomplete="off">
+    <label for="key">قيم المفتاح الستة <span class="hint">(أرقام من 1 إلى 28، افصل بينها بمسافة أو فاصلة أو نقطة)</span></label>
+    <input type="text" id="key" placeholder="مثال: 10 20 18 7 24 13" autocomplete="off">
 
     <div class="row">
       <div>
         <label for="shift">الإزاحة الابتدائية <span class="hint">(1–28)</span></label>
-        <input type="text" id="shift" placeholder="مثال: 3" inputmode="numeric" autocomplete="off">
+        <input type="text" id="shift" placeholder="مثال: 3" autocomplete="off">
       </div>
     </div>
 
@@ -166,7 +166,7 @@ function setMode(m){
 
 function go(){
   const err = $("err"); err.textContent = "";
-  const parts = digits($("key").value).replace(/[,،]/g, " ").trim().split(/\s+/);
+  const parts = digits($("key").value).split(/\D+/).filter(Boolean);
   if (parts.length !== 6 || !parts.every(p => /^\d+$/.test(p) && +p >= 1 && +p <= 28)){
     err.textContent = "المفتاح يحتاج 6 أرقام، وكل رقم بين 1 و28."; return;
   }
